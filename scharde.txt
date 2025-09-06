@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<style>
+    tr:nth-child(odd) {
+        background-color: #D6EEEE;
+      }
+      th:nth-child(even),td:nth-child(even) {
+  background-color: rgba(168, 8, 8, 0.4);
+}
+
+table, th, td {
+        border:1px solid black;}
+        
+</style>
+<h2>A basic HTML table</h2>
+<table style="width:505%">
+
+    <tr>
+        
+        <th style="height:70px">Company</th>
+        <th>Contact</th>
+        <th>Country</th>
+        tr {
+  border-bottom: 1px solid #ddd;
+}
+      </tr>
+
+      <tr>
+        <td>Company</td>
+        <th>Contact</th>
+        <th>Country</th>
+      </tr>
+      <tr>
+        <td>Company</th>
+        <th>Contact</th>
+        <th>Country</th>
+      </tr>
+<caption></caption>
+
+
+
+
+
+
+</table>
+
+
+<body>
+
+
+
+</body>
+
+

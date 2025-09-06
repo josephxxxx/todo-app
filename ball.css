@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f3f3f3;
+}
+
+.score-frame {
+    height: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: blue;
+    color: saddlebrown;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-frame {
+    height: 70%;
+    position: relative;
+    background-color: #fff;
+}
+
+.ball {
+    width: 50px;
+    height: 50px;
+    background-color: #ff5733;
+    border-radius: 50%;
+    position: absolute;
+    left: 10px;
+    top: calc(100% - 50px);
+}
+.balljump{
+    animation: moveUpDown 1s ease-in-out infinite;
+}
+
+.square {
+    width: 50px;
+    height: 50px;
+    background-color: #2e8b57;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    animation: square1 3s linear infinite;
+}
+
+@keyframes square1{
+    from{left: 100%}
+    to {left: -10%}
+
+}
+.control-frame {
+    height: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3f3f3;
+}
+
+.jump-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.jump-button:hover {
+    background-color: #0056b3;
+}
+
+@keyframes moveUpDown {
+    0% {
+        top: calc(100% - 50px);
+    }
+    5% {
+        top: calc(100% - 50px); height:20px;
+    }
+    50% {
+        top: calc(100% - 30%);
+    }
+    100% {
+        top: calc(100% - 50px);
+    }
+}

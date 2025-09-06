@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Food Delivery System</title>
+    <link rel="stylesheet" href="styles1.css">
+    <style>
+        /* Checkout Specific Styles */
+        .checkout-container {
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .checkout-container h1 {
+            color: #ff6f61; /* Coral */
+            font-size: 2rem;
+        }
+
+        .checkout-container label {
+            display: block;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .checkout-container input {
+            padding: 0.5rem;
+            margin: 0 0 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        .checkout-container button {
+            background-color: #2e8b57; /* Dark Green */
+            color: #fff;
+            padding: 0.7rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            border-radius: 5px;
+        }
+
+        .checkout-container button:hover {
+            background-color: #1e6f4c; /* Darker Green */
+        }
+
+        .animation-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .bike-animation {
+            display: none; /* Hidden by default */
+            text-align: center;
+        }
+
+        .bike-animation img {
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <h1>Checkout</h1>
+        <form id="checkout-form">
+            <label for="card-number">Card Number:</label>
+            <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+
+            <label for="card-expiry">Expiry Date:</label>
+            <input type="text" id="card-expiry" placeholder="MM/YY">
+
+            <label for="card-cvc">CVC:</label>
+            <input type="text" id="card-cvc" placeholder="123">
+
+            <button type="button" id="submit-payment">Submit Payment</button>
+        </form>
+        <div class="animation-container">
+            <div class="bike-animation" id="bike-animation">
+                <img src="bike-animation.gif" alt="Bike Animation">
+                <p>YOUR DELIVERY IS COMING SOON</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('submit-payment').addEventListener('click', function() {
+            // Simulate payment verification
+            setTimeout(function() {
+                // Show animation after payment is verified
+                document.getElementById('bike-animation').style.display = 'block';
+                document.getElementById('checkout-form').style.display = 'none';
+            }, 2000); // Simulate a 2-second delay for payment verification
+        });
+    </script>
+</body>
+</html>

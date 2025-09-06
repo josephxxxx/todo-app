@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(61, 61, 61);
+        }
+        table{
+            margin-left: 1rem;
+        }
+        td{
+          margin:2px; 
+          width: 13rem;
+          border-radius: 15px; 
+          background-color: aquamarine;
+          opacity: 1;
+          text-align: center;
+        }
+        td:hover{
+            opacity: 0.6;
+            
+        }
+        th{
+          margin:27px;  
+          background-image: linear-gradient(rgb(106, 240, 233),aquamarine);
+          text-align: center;
+        }
+        table{
+            border-radius: 20rem;
+            height: 35rem;
+        }
+        .card{
+            height: 16rem;
+            width: 70%;
+            border: green;
+            opacity: 1;
+          background-color: rgb(34, 34, 34);;
+            border-radius: 2rem;
+            margin: 1rem;
+            position: relative;
+            z-index: -4;
+        }
+        #cardsocket{
+position: absolute;
+height: 2rem;
+width: 2%;
+z-index: 1;
+margin-top: 2.2rem;
+margin-left: 3rem;
+padding-right: 2rem;
+        }
+        #cardsocket2{
+position: absolute;
+height: 6rem;
+width: 2%;
+margin-top: 2.2rem;
+margin-left: 10.2rem;
+padding-right: 2rem;
+        }
+        #cardsocket3{
+position: absolute;
+height: 6rem;
+width: 15px;
+margin-top: 2.2rem;
+margin-left: 17.2rem;
+padding-right: 2rem;
+        }
+        #cardsocket4{
+position: absolute;
+height: 6rem;
+width: 15px;
+margin-top: 2.2rem;
+margin-left: 24.2rem;
+padding-right: 2rem;
+        }
+   img{
+    height: 5rem;
+   }  
+   .topping{
+margin-left: 2.2rem;
+   }
+   btn{
+    background-color: aqua;
+    border: 0cap;
+   }
+   .off{
+    background-color: red;
+    border: 0cap;
+   }
+
+    </style>
+</head>
+<body>
+    <h1>IoT BASED HOME AUTOMATION SYSTem</h1>
+    
+    <div>
+<center>
+    <div class="card">
+        
+        <div id="cardsocket"><span class="topping">SOCKET1</span><button onclick="change()" ><img src="125202-200.png" alt=""></button></div>
+        <div id="cardsocket2"><span class="topping">SOCKET2</span><button id="btn"><img src="125202-200.png" alt=""></button></div>
+       
+    </div>
+</center>
+
+        <table>
+            <thead>
+                
+                <tr>
+                    <th>
+                        READINGS
+                    </th>
+                    <th>
+                        SOCKET 1
+                    </th>
+                    <th>
+                        SOCKET 2
+                    </th>
+                    <th>
+                        SOCKET 3
+                    </th>
+                    <th>
+                        SOCKET 4
+                    </th>
+                </tr>
+            </thead>
+            <Tbody>
+
+                <tr>
+                    <td>POWER COSUMPTION</td>
+                    <td>  0 WATTS  </td>
+                    <td>  0 WATTS  </td>
+                    <td>  0 WATTS  </td>
+                    <td>  0 WATTS  </td>
+                </tr>
+
+                <tr> 
+                    <td>CURRENT SUPPLY</td> 
+                    <td>0 A</td>
+                    <td> 0 A</td>
+                    <td>0 A</td>
+                    <td>0 A</td>
+                
+                </tr>
+
+                    <tr><td>VOLTAGE SUPPLY</td>
+                    <td>0 v</td>
+                    <td> 0 v</td>
+                    <td>0 v</td>
+                    <td>0 v</td>
+                    </tr>
+
+                    <tr><td><center>STATE</center></td>
+                        <td>ON</td>
+                        <td> OFF</td>
+                        <td>ON</td>
+                        <td>OFF</td>
+                    </tr>
+                </tr>
+            </Tbody>
+        </table>
+    </div>
+    <script>
+        function change(){
+var element = document.button;
+element.classList.toggle("off");
+        }
+    </script>
+</body>
+</html>

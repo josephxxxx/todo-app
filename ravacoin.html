@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravacoin</title>
+    <link rel="stylesheet" href="ravacoin.css">
+</head>
+
+<body>
+    <div class="first-layer">
+        <h1 class="title">RAVA COIN</h1>
+    </div>
+
+    <div class="second-layer">
+        <div id="score" class="score-display">SCORE: 0</div>
+
+
+        <div id="coin-container" class="coin-container">
+            <img src="./images-removebg-preview.png" alt="Rotating Coin" id="coin" class="rotating-coin"
+                onclick="incrementScore()">
+            <div id="usdt-message" class="usdt-message">+1000 USDT</div>
+        </div>
+
+    
+        <div class="tank-container">
+            <div class="tank">
+                <div class="tank-cover">
+                    <div class="cover-handle"></div>
+                </div>
+                <div class="water-level" id="water-level"></div>
+            </div>
+            <div class="coin-count">0 / 100000</div>
+        </div>
+    </div>
+
+
+    <div class="third-layer">
+        <p>TEAM LANDMARK</p>
+    </div>
+
+    <script src="racacoin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Tank Monitor</title>
+    <link rel="stylesheet" href="mypump.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Water Tank Monitor</h1>
+        
+        <div class="status-panel">
+            <p><strong>Tank Level:</strong> <span id="tank-level">45%</span></p>
+            <p><strong>Temperature:</strong> <span id="temperature">24°C</span></p>
+            <p><strong>Pump Status:</strong> <span id="pump-status">Off</span></p>
+        </div>
+
+        <div class="tank-container">
+            <div class="tank">
+                <div class="tank-cover">
+                    <div class="cover-handle"></div>
+                </div>
+                <div class="water-level" id="water-level"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="mypump.js"></script>
+</body>
+</html>

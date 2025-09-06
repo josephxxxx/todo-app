@@ -1,0 +1,26 @@
+<html>
+<body>
+  <h1>Control Your Drone</h1>
+  <h2>Go to a Place</h2>
+  <form action="/send_coords" method="post">
+    Latitude: <input type="text" name="lat" placeholder="e.g., 37.7749"><br>
+    Longitude: <input type="text" name="lon" placeholder="e.g., -122.4194"><br>
+    Altitude (meters): <input type="text" name="alt" placeholder="e.g., 15"><br>
+    <input type="submit" value="Go to Coordinates">
+  </form>
+  <h2>Move the Drone</h2>
+  <form action="/command" method="post">
+    <input type="submit" name="cmd" value="forward">
+    <input type="submit" name="cmd" value="backward">
+    <input type="submit" name="cmd" value="left">
+    <input type="submit" name="cmd" value="right">
+    <input type="submit" name="cmd" value="up">
+    <input type="submit" name="cmd" value="down">
+    <input type="submit" name="cmd" value="stop">
+  </form>
+  <h2>Follow a Car</h2>
+  <form action="/follow_vehicle" method="post">
+    <input type="submit" value="Follow Car">
+  </form>
+</body>
+</html>

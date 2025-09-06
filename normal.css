@@ -1,0 +1,156 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5e0d8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    padding: 20px;
+    background-color: #d1a08c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-bar {
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 10px;
+    width: 100%;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    font-size: 16px;
+}
+
+.search-bar button {
+    background-color: #d1a08c;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.categories {
+    padding: 20px;
+}
+
+.categories h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #6b4e3f;
+}
+
+.category-icons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.icon {
+    background-color: #f3d4c3;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 24px;
+    text-align: center;
+}
+
+.icon.active {
+    background-color: #a65f41;
+    color: #ffffff;
+}
+
+.products {
+    padding: 20px;
+}
+
+.products h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #6b4e3f;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.product-card img {
+    width: 60px;
+    height: auto;
+}
+
+.product-card h4 {
+    margin: 0;
+    font-size: 16px;
+    color: #6b4e3f;
+}
+
+.product-card p {
+    margin: 0;
+    font-size: 16px;
+    color: #6b4e3f;
+}
+
+.add-to-cart {
+    background-color: #a65f41;
+    color: #ffffff;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+footer {
+    padding: 20px;
+    background-color: #d1a08c;
+}
+
+footer nav {
+    display: flex;
+    justify-content: space-around;
+}
+
+footer nav a {
+    text-decoration: none;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.cart-icon {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #ff6f61;
+    border-radius: 50%;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #ffffff;
+}

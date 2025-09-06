@@ -1,0 +1,59 @@
+
+body, h1, input, button {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 500px;
+  background-image: url(./);
+}
+
+.login-container {
+  background-color: saddlebrown;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.login-container h1 {
+  color: cornsilk; 
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid tan; 
+  border-radius: 5px;
+  font-size: 16px;
+  color: saddlebrown;
+}
+
+.login-container input::placeholder {
+  color:tan;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 10px;
+  background-color: chocolate;
+  border: none;
+  border-radius: 5px;
+  color: cornsilk; 
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-container button:hover {
+  background-color: sienna;
+}

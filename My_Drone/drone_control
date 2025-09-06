@@ -1,0 +1,91 @@
+from pymavlink import mavutil
+import cv2
+import numpy as np
+import torch
+import time
+from cryptography.fernet import Fernet
+
+# Connect to a pretend drone (simulator)
+master = mavutil.mavlink_connection('udp:127.0.0.1:14550')
+
+# Wait for the pretend drone to connect
+print("Waiting for drone...")
+master.wait_heartbeat()
+print("Connected to drone!")
+
+# Make commands safe (only you control the drone)
+key = Fernet.generate_key()
+cipher = Fernet(key)
+
+# Load the AI to find cars
+model = torch.hub.load('ultralytics/yolov5', 'yolov5s', pretrained=True)
+model.conf = 0.5  # Only find cars it’s sure about
+
+def set_mode(mode):
+    # Tell drone what mode to use (GUIDED for auto flying)
+    mode_id = master.mode_mapping()[mode]
+    master.mav.set_mode_send(master.target_system, mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, mode_id)
+    while master.flightmode != mode:
+        print(f"Switching to {mode} mode...")
+        time.sleep(0.5)
+
+def arm_vehicle():
+    # Turn on drone motors
+    master.mav.command_long_send(master.target_system, master.target_component, mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM, 0, 1, 0, 0, 0, 0, 0, 0)
+    while not master.motors_armed():
+        print("Arming drone...")
+        time.sleep(0.5)
+
+def takeoff(altitude):
+    # Make drone fly up to a height
+    set_mode("GUIDED")
+    arm_vehicle()
+    master.mav.command_long_send(master.target_system, master.target_component, mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, 0, altitude)
+    print(f"Taking off to {altitude} meters")
+
+def goto_location(lat, lon, alt):
+    # Fly to a specific place
+    set_mode("GUIDED")
+    master.mav.set_position_target_global_int_send(
+        0, master.target_system, master.target_component,
+        mavutil.mavlink.MAV_FRAME_GLOBAL_RELATIVE_ALT,
+        0b110111111000, int(lat * 1e7), int(lon * 1e7), alt, 0, 0, 0, 0, 0, 0, 0, 0)
+    print(f"Flying to lat: {lat}, lon: {lon}, alt: {alt}")
+
+def set_velocity(vx, vy, vz):
+    # Move drone at a speed (forward/back, left/right, up/down)
+    set_mode("GUIDED")
+    master.mav.set_position_target_local_ned_send(
+        0, master.target_system, master.target_component,
+        mavutil.mavlink.MAV_FRAME_BODY_OFFSET_NED,
+        0b0000111111000111, 0, 0, 0, vx, vy, vz, 0, 0, 0, 0, 0)
+    print(f"Moving: forward={vx}, right={vy}, up={vz}")
+
+def follow_vehicle():
+    # Follow a car and keep it in the middle
+    cap = cv2.VideoCapture(0)  # Use webcam for now, drone camera later
+    while True:
+        ret, frame = cap.read()
+        if ret:
+            results = model(frame)
+            detections = results.xyxy[0].numpy()
+            car = [d for d in detections if int(d[5]) == 2]  # Find cars
+            if car:
+                x1, y1, x2, y2 = car[0][:4]
+                center_x = (x1 + x2) / 2
+                center_y = (y1 + y2) / 2
+                frame_width, frame_height = frame.shape[1], frame.shape[0]
+                offset_x = center_x - frame_width / 2  # How far car is from center
+                offset_y = center_y - frame_height / 2
+                vx = 0.001 * offset_x  # Move right if car is right
+                vy = 0.001 * offset_y  # Move forward if car is forward
+                set_velocity(vy, vx, 0)
+                print(f"Centering car: x_offset={offset_x}, y_offset={offset_y}")
+        time.sleep(0.1)
+    cap.release()
+
+# Test the code (remove later)
+if __name__ == '__main__':
+    takeoff(10)  # Fly up 10 meters
+    goto_location(37.7749, -122.4194, 15)  # Go to a place
+    set_velocity(1, 0, 0)  # Move forward

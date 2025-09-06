@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incubator Monitoring</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('./images.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 10px;
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 8px;
+            border-radius: 5px;
+            font-weight: 700;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-size: 1.5rem;
+        }
+
+        .table-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            max-width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        th, td {
+            padding: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: saddlebrown;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: rgba(245, 245, 245, 0.8);
+            transition: background-color 0.3s ease;
+        }
+
+        
+        @media only screen and (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+
+            h1 {
+                font-size: 1.2rem;
+                padding: 6px;
+            }
+
+            th, td {
+                padding: 6px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Incubator Monitoring</h1>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Level</th>
+                    <th>Fan State</th>
+                    <th>Heater State</th>
+                    <th>Humidity</th>
+                    <th>Temperature</th>
+                    <th>Operating Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>A</td>
+                    <td>On</td>
+                    <td>Off</td>
+                    <td>45%</td>
+                    <td>37°C</td>
+                    <td>4hr 50min</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>Off</td>
+                    <td>On</td>
+                    <td>50%</td>
+                    <td>35°C</td>
+                    <td>4hr 50min</td>
+                </tr>
+                <tr>
+                    <td>C</td>
+                    <td>On</td>
+                    <td>On</td>
+                    <td>40%</td>
+                    <td>36°C</td>
+                    <td>4hr 50min</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

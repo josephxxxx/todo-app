@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+            color: #1d1d1f;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px 15px 40px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 0;
+            position: relative;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .header-icon {
+            position: absolute;
+            right: 15px;
+            font-size: 20px;
+            color: #00b386;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .status-icon {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #00b386;
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            margin-top: -35px;
+        }
+
+        .amount-section {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .amount-section p {
+            margin: 5px 0;
+        }
+
+        .amount {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .success-text {
+            color: #00b386;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .detail-row {
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .detail-label {
+            color: #8e8e93;
+            margin-bottom: 3px;
+        }
+
+        .detail-value {
+            font-weight: 500;
+        }
+
+        .more-actions {
+            font-size: 13px;
+            text-align: left;
+            margin-top: 20px;
+            padding-left: 10px;
+            color: #1d1d1f;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 0 5px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .report-btn {
+            background-color: #e6f7f3;
+            color: #00b386;
+        }
+
+        .report-btn:hover {
+            background-color: #ccf2e8;
+        }
+
+        .share-btn {
+            background-color: #00b386;
+            color: #fff;
+        }
+
+        .share-btn:hover {
+            background-color: #009973;
+        }
+
+        .copy-icon {
+            font-size: 12px;
+            margin-left: 5px;
+            color: #00b386;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">Transaction Details</div>
+            <div class="header-icon">&#128274;</div> <!-- Replace with lock or profile icon -->
+        </div>
+
+        <!-- Amount Card -->
+        <div class="card">
+            <div class="status-icon">
+                <span style="color: #00b386; font-size: 18px;">&#10003;</span>
+            </div>
+            <div class="amount-section">
+                <p style="font-size: 13px;">Transfer to <strong>BOLUWATIFE ADEDOYIN</strong></p>
+                <p class="amount">₦5,000.00</p>
+                <p class="success-text">Successful</p>
+            </div>
+        </div>
+
+        <!-- Details Card -->
+        <div class="card">
+            <div class="section-title">Transaction Details</div>
+            <div class="detail-row">
+                <div class="detail-label">Recipient Details</div>
+                <div class="detail-value">BOLUWATIFE ADEDOYIN</div>
+                <div class="detail-value">OPay 902 016 9709| </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Transaction No.</div>
+                <div class="detail-value">2505300101009717 
+                    <span class="copy-icon">&#128203;</span>
+                </div>
+                <div class="detail-value">71034241</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Payment Method</div>
+                <div class="detail-value">OWealth</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Transaction Date</div>
+                <div class="detail-value">June 1Oth, 2025</div>
+                <div class="detail-value">10:26:22</div>
+            </div>
+        </div>
+
+        <!-- More Actions -->
+        <div class="more-actions">
+            More Actions
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button class="btn report-btn">Report Issue</button>
+            <button class="btn share-btn">Share Receipt</button>
+        </div>
+    </div>
+</body>
+</html>
